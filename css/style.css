@@ -153,6 +153,21 @@ body {
 
 /* ---------- Project cards ---------- */
 .tilt { transform-style: preserve-3d; transition: transform .15s ease-out; will-change: transform; }
+.project-card.has-image {
+  isolation: isolate;
+  color: var(--paper);
+}
+.project-card.has-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.62)), var(--project-image, none);
+  background-position: center;
+  background-size: cover;
+}
+.project-card.has-image p { color: rgba(250,250,247,.75); }
+.project-card.has-image .absolute span { border-color: rgba(250,250,247,.3); }
 .project-card .arrow { transition: transform .35s; }
 .project-card:hover .arrow { transform: translate(6px, -6px) rotate(0deg); }
 .project-card .shine {
