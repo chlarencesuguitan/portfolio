@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chlarence — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of a full-stack web developer." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (compiled locally from tailwind.config.js, works offline) -->
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Enables scroll-reveal styles only when JS is running -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="grain font-sans bg-paper text-ink">
+  <div id="progress"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ====================== NAV ====================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-ink/85 backdrop-blur-md text-paper border-b border-white/5">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="font-display font-bold text-xl tracking-tight">CS<span class="text-brand">.</span></a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <button id="menu-btn" class="md:hidden z-[60] relative w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Menu">
+        <span class="block w-6 h-0.5 bg-white transition"></span>
+        <span class="block w-6 h-0.5 bg-white transition"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-brand text-ink flex items-center justify-center md:hidden">
+    <ul class="text-center font-display text-5xl font-bold space-y-6">
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#experience" class="mobile-link">Experience</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#education" class="mobile-link">Education</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- ====================== hero ====================== -->
+    <section id="home" class="relative min-h-screen bg-ink text-paper flex items-center overflow-hidden">
+      <div class="absolute inset-0 grid-bg"></div>
+      <div id="hero-glow" class="hero-glow"></div>
+      <div class="blob w-72 h-72 -top-10 -right-10"></div>
+      <div class="blob w-56 h-56 bottom-10 left-[-60px]" style="animation-delay:-6s;opacity:.35"></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+        <p class="font-mono text-sm text-brand mb-6">
+          <span id="hello">&gt; hello, world</span><span class="animate-blink">_</span>
+        </p>
+
+        <h1 class="hero-title font-display font-bold leading-[0.95] tracking-tight text-[clamp(3rem,10vw,9rem)]">
+          <span class="word"><i style="--d:100ms">I</i></span>
+          <span class="word"><i style="--d:200ms">build</i></span><br />
+          <span class="word"><i style="--d:300ms" class="text-shimmer">things</i></span>
+          <span class="word"><i style="--d:400ms">for</i></span><br />
+          <span class="word"><i style="--d:500ms" class="text-outline">the&nbsp;web.</i></span>
+        </h1>
+
+        <div class="mt-10 grid md:grid-cols-2 gap-10 items-end">
+          <p class="text-lg text-paper/70 max-w-md" data-reveal style="--delay:700ms">
+            I'm <span class="text-paper font-semibold">Chlarence</span>, a
+            <span id="typed" class="text-brand font-mono"></span><span class="text-brand animate-blink">|</span><br />
+            crafting fast, clean and delightful full-stack experiences.
+          </p>
+
+          <div class="flex flex-wrap gap-4 md:justify-end" data-reveal style="--delay:900ms">
+            <a href="#projects" data-magnetic class="btn-fill hoverable border border-paper/30 rounded-full px-7 py-3.5 font-medium hover:text-ink transition-colors">
+              View my work
+            </a>
+            <a href="#contact" data-magnetic class="hoverable bg-brand text-ink rounded-full px-7 py-3.5 font-semibold hover:bg-paper transition-colors">
+              Let's talk ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs font-mono text-paper/50">
+        scroll
+        <span class="w-px h-10 bg-gradient-to-b from-brand to-transparent animate-float"></span>
+      </div>
+    </section>
+
+    <!-- ====================== MARQUEE ====================== -->
+    <div class="bg-brand text-ink overflow-hidden border-y-2 border-ink">
+      <div class="flex w-max animate-marquee py-4 font-display text-2xl md:text-3xl font-bold uppercase whitespace-nowrap">
+        <div class="flex items-center gap-8 pr-8">
+          <span>Next.js</span><span>✦</span><span>TypeScript</span><span>✦</span><span>Supabase</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Tailwind CSS</span><span>✦</span><span>Python</span><span>✦</span><span>FastAPI</span><span>✦</span><span>Node.js</span><span>✦</span>
+        </div>
+        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <span>Next.js</span><span>✦</span><span>TypeScript</span><span>✦</span><span>Supabase</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Tailwind CSS</span><span>✦</span><span>Python</span><span>✦</span><span>FastAPI</span><span>✦</span><span>Node.js</span><span>✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== ABOUT ====================== -->
+    <section id="about" class="py-28 md:py-36">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-14">
+        <div class="lg:col-span-5" data-reveal="left">
+          <p class="font-mono text-sm text-brand mb-3">01 / About</p>
+          <h2 class="section-title font-display text-5xl md:text-6xl font-bold leading-none">A little<br />about <span class="text-brand">me.</span></h2>
+
+          <div class="mt-10 relative w-64 h-72 md:w-72 md:h-80 animate-float">
+            <div class="absolute -top-8 -right-10 w-24 h-24 rounded-full border-2 border-dashed border-brand animate-spin-slow"></div>
+            <div class="absolute -bottom-6 -left-6 w-10 h-10 rounded-full bg-ink"></div>
+            <div class="absolute inset-0 translate-x-4 translate-y-4 bg-brand rounded-3xl"></div>
+            <img src="assets/photo.jpeg" alt="Portrait of Clarence" class="relative w-full h-full object-cover object-center bg-ink rounded-3xl">
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6 text-lg text-ink/75" data-reveal="right">
+          <p class="text-2xl md:text-3xl font-display font-medium text-ink leading-snug">
+            Full-stack developer who loves turning messy requirements into clean, reliable products.
+          </p>
+          <p>
+            With a background in Computer Science specializing in Data Science, my journey began with a curiosity about how technology works and grew into a passion for turning ideas and complex requirements into practical, reliable applications. I work across the stack, from backend development, database design, and authentication to responsive user interfaces and application deployment. I've worked on internal business platforms, automation systems, corporate websites, and scheduling solutions, taking projects from planning to deployment. I enjoy solving problems that require logical thinking, improving existing systems, and building tools that make everyday processes simpler and more efficient.
+          </p>
+          <p>
+            Outside of code, I enjoy listening to music, gaming, going on a late night drive, exploring places while cafe hopping searching for the best coffee and matcha.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 pt-6">
+            <div class="border-t-2 border-ink pt-4">
+              <div class="font-display text-5xl font-bold text-brand"><span data-count="3">0</span>+</div>
+              <p class="text-sm mt-1">Projects shipped</p>
+            </div>
+            <div class="border-t-2 border-ink pt-4">
+              <div class="font-display text-5xl font-bold text-brand"><span data-count="2">0</span></div>
+              <p class="text-sm mt-1">Roles held</p>
+            </div>
+            <div class="border-t-2 border-ink pt-4">
+              <div class="font-display text-5xl font-bold text-brand"><span data-count="7">0</span>+</div>
+              <p class="text-sm mt-1">Technologies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== EXPERIENCE ====================== -->
+    <section id="experience" class="py-28 md:py-36 bg-ink text-paper">
+      <div class="max-w-5xl mx-auto px-6">
+        <div data-reveal>
+          <p class="font-mono text-sm text-brand mb-3">02 / Experience</p>
+          <h2 class="section-title font-display text-5xl md:text-6xl font-bold leading-none">Where I've<br /><span class="text-outline">worked.</span></h2>
+        </div>
+
+        <div class="timeline mt-16 space-y-14">
+          <!-- Job 1 -->
+          <article class="exp-card relative pl-14" data-reveal>
+            <span class="timeline-dot !bg-ink"></span>
+            <p class="font-mono text-sm text-brand">Feb 2026 — Present</p>
+            <h3 class="font-display text-3xl font-semibold mt-1">Junior Full-Stack Web Developer &amp; IT Support</h3>
+            <p class="text-paper/60 mb-4">Catalysta Business Management Consultancy · Taguig City, Metro Manila</p>
+            <ul class="space-y-2 text-paper/80 list-none">
+              <li class="flex gap-3"><span class="text-brand">→</span> Develop an internal e-learning platform using Next.js, TypeScript, Supabase, and PostgreSQL, contributing to application architecture, database design, authentication, and role-based access control.</li>
+              <li class="flex gap-3"><span class="text-brand">→</span> Design and develop internal automation systems, including a QR-based employee identification and attendance system using Google Apps Script.</li>
+              <li class="flex gap-3"><span class="text-brand">→</span> Build and maintain the company's corporate website using Node.js, Express.js, and EJS, handling responsive design, contact form integration, deployment, and hosting configuration.</li>
+              <li class="flex gap-3"><span class="text-brand">→</span> Provide technical support for government-related projects in Taguig, troubleshooting application and API issues, restoring system availability, and coordinating technical requirements with stakeholders.</li>
+            </ul>
+          </article>
+
+          <!-- Job 2 -->
+          <article class="exp-card relative pl-14" data-reveal>
+            <span class="timeline-dot !bg-ink"></span>
+            <p class="font-mono text-sm text-brand">Mar 2026 — Jun 2026</p>
+            <h3 class="font-display text-3xl font-semibold mt-1">ITSM Change Management Intern</h3>
+            <p class="text-paper/60 mb-4">Sun Life Global Solutions · BGC, Taguig</p>
+            <ul class="space-y-2 text-paper/80">
+              <li class="flex gap-3"><span class="text-brand">→</span> Reviewed and validated ServiceNow change requests and Post-Implementation Reviews (PIRs), ensuring ITSM compliance, documentation accuracy, and adherence to change-management standards.</li>
+              <li class="flex gap-3"><span class="text-brand">→</span> Analyzed failed and recurring changes, identifying patterns and supporting root-cause analysis and corrective actions to improve change success rates.</li>
+              <li class="flex gap-3"><span class="text-brand">→</span> Automated change-management reporting using Python, Excel, and Power BI, reducing manual reporting effort by 30% through dashboards and heatmaps for outage monitoring and incident analysis.</li>
+              <li class="flex gap-3"><span class="text-brand">→</span> Collaborated with cross-functional teams across multiple countries and supported Change Advisory Board (CAB) activities to ensure compliant and controlled IT change implementations.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== projects nigga ====================== -->
+    <section id="projects" class="py-28 md:py-36">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div>
+            <p class="font-mono text-sm text-brand mb-3">03 / Projects</p>
+            <h2 class="section-title font-display text-5xl md:text-6xl font-bold leading-none">Selected<br /><span class="text-brand">work.</span></h2>
+          </div>
+          <p class="max-w-sm text-ink/60">A few things I've built.</p>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <a href="#" class="project-card tilt hoverable group relative block bg-ink text-paper rounded-3xl p-8 overflow-hidden min-h-[360px]" data-reveal style="--delay:0ms">
+            <div class="shine"></div>
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-xs text-brand">01 — In development</span>
+              <span class="arrow text-3xl text-brand">↗</span>
+            </div>
+            <h3 class="font-display text-3xl font-bold mt-10">AQUIBAT</h3>
+            <p class="text-paper/65 mt-3">A Coursera-style e-learning platform with secure auth and row-level security, built solo for Catalysta.</p>
+            <div class="absolute bottom-8 left-8 right-8 flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full border border-paper/20">Next.js</span>
+              <span class="px-3 py-1 rounded-full border border-paper/20">TypeScript</span>
+              <span class="px-3 py-1 rounded-full border border-paper/20">Supabase</span>
+              <span class="px-3 py-1 rounded-full border border-paper/20">Tailwind</span>
+            </div>
+          </a>
+
+          <!-- Project 2 -->
+          <a href="https://github.com/chlarencesuguitan/intellisched_capstone" class="project-card tilt hoverable group relative block bg-brand text-ink rounded-3xl p-8 overflow-hidden min-h-[360px]" data-reveal style="--delay:120ms">
+            <div class="shine"></div>
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-xs">02 </span>
+              <span class="arrow text-3xl">↗</span>
+            </div>
+            <h3 class="font-display text-3xl font-bold mt-10">IntelliSched</h3>
+            <p class="text-ink/75 mt-3">An automated academic scheduling engine that solves class timetables as a constraint problem.</p>
+            <div class="absolute bottom-8 left-8 right-8 flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full border border-ink/40">Python</span>
+              <span class="px-3 py-1 rounded-full border border-ink/40">OR-Tools</span>
+              <span class="px-3 py-1 rounded-full border border-ink/40">FastAPI</span>
+              <span class="px-3 py-1 rounded-full border border-ink/40">PostgreSQL</span>
+            </div>
+          </a>
+
+          <!-- Project 3 -->
+          <a href="#" class="project-card tilt hoverable group relative block bg-white border-2 border-ink rounded-3xl p-8 overflow-hidden min-h-[360px]" data-reveal style="--delay:240ms">
+            <div class="shine"></div>
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-xs text-brand">03 — Live</span>
+              <span class="arrow text-3xl text-brand">↗</span>
+            </div>
+            <h3 class="font-display text-3xl font-bold mt-10">Catalysta Consultancy Website</h3>
+            <p class="text-ink/65 mt-3">A business website built for Catalysta that promotes their services and solutions. With CMS and Contact functionality.</p>
+            <div class="absolute bottom-8 left-8 right-8 flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full border border-ink/30">EJS</span>
+              <span class="px-3 py-1 rounded-full border border-ink/30">Tailwind CSS</span>
+              <span class="px-3 py-1 rounded-full border border-ink/30">JavaScript</span>
+              <span class="px-3 py-1 rounded-full border border-ink/30">Node.js</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== SKILLS ====================== -->
+    <section id="skills" class="py-28 md:py-36 bg-ink text-paper">
+      <div class="max-w-6xl mx-auto px-6">
+        <div data-reveal>
+          <p class="font-mono text-sm text-brand mb-3">04 / Skills</p>
+          <h2 class="section-title font-display text-5xl md:text-6xl font-bold leading-none">My <span class="text-brand">toolbox.</span></h2>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-10">
+          <div data-reveal style="--delay:0ms">
+            <h3 class="font-mono text-sm text-paper/50 mb-4">// Frontend</h3>
+            <div class="flex flex-wrap gap-3">
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Next.js</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">TypeScript</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Tailwind CSS</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">JavaScript</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">HTML / CSS</span>
+            </div>
+          </div>
+          <div data-reveal style="--delay:120ms">
+            <h3 class="font-mono text-sm text-paper/50 mb-4">// Backend &amp; Data</h3>
+            <div class="flex flex-wrap gap-3">
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Supabase</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">PostgreSQL</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Row-Level Security</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Node.js</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">FastAPI</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Python</span>
+            </div>
+          </div>
+          <div data-reveal style="--delay:240ms">
+            <h3 class="font-mono text-sm text-paper/50 mb-4">// Tools &amp; Other</h3>
+            <div class="flex flex-wrap gap-3">
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Git</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Railway</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">Google OR-Tools</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">IT Support</span>
+              <span class="pill hoverable border border-paper/25 rounded-full px-4 py-2">ITSM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== EDUCATION + CERTS ====================== -->
+    <section id="education" class="py-28 md:py-36">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+        <!-- Education -->
+        <div>
+          <div data-reveal>
+            <p class="font-mono text-sm text-brand mb-3">05 / Education</p>
+            <h2 class="section-title font-display text-5xl font-bold leading-none">School.</h2>
+          </div>
+          <div class="mt-10 border-2 border-ink rounded-3xl p-8 hoverable hover:bg-ink hover:text-paper transition-colors duration-500" data-reveal="zoom">
+            <p class="font-mono text-sm text-brand">Aug 2022 — Aug 2026</p>
+            <h3 class="font-display text-2xl font-semibold mt-2">BS Computer Science</h3>
+            <p class="opacity-70">Specialization in Data Science</p>
+            <p class="mt-4 font-medium">Lyceum of the Philippines University – Batangas</p>
+          </div>
+
+          <div class="mt-10 border-2 border-ink rounded-3xl p-8 hoverable hover:bg-ink hover:text-paper transition-colors duration-500" data-reveal="zoom">
+            <p class="font-mono text-sm text-brand">2019 — 2021</p>
+            <h3 class="font-display text-2xl font-semibold mt-2">Senior High School</h3>
+            <p class="opacity-70">HUMSS</p>
+            <p class="mt-4 font-medium">Our Lady of Caysasay Academy - Taal</p>
+          </div>
+        </div>
+
+        
+
+        <!-- Certifications -->
+        <div>
+          <div data-reveal>
+            <p class="font-mono text-sm text-brand mb-3">06 / Certifications</p>
+            <h2 class="section-title font-display text-5xl font-bold leading-none">Credentials.</h2>
+          </div>
+          <div class="mt-10 space-y-4">
+            <!-- Duplicate/edit these blocks for each certificate -->
+            <div class="flex items-center gap-5 border-2 border-ink rounded-2xl p-5 hoverable hover:border-brand hover:translate-x-2 transition-all" data-reveal style="--delay:0ms">
+              <div class="w-12 h-12 rounded-xl bg-brand text-ink flex items-center justify-center font-display font-bold text-xl shrink-0">★</div>
+              <div>
+                <h3 class="font-display font-semibold text-lg">Certification Name</h3>
+                <p class="text-sm text-ink/60">Issuing organization · Year</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-5 border-2 border-ink rounded-2xl p-5 hoverable hover:border-brand hover:translate-x-2 transition-all" data-reveal style="--delay:120ms">
+              <div class="w-12 h-12 rounded-xl bg-ink text-brand flex items-center justify-center font-display font-bold text-xl shrink-0">★</div>
+              <div>
+                <h3 class="font-display font-semibold text-lg">Certification Name</h3>
+                <p class="text-sm text-ink/60">Issuing organization · Year</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-5 border-2 border-ink rounded-2xl p-5 hoverable hover:border-brand hover:translate-x-2 transition-all" data-reveal style="--delay:240ms">
+              <div class="w-12 h-12 rounded-xl bg-brand text-ink flex items-center justify-center font-display font-bold text-xl shrink-0">★</div>
+              <div>
+                <h3 class="font-display font-semibold text-lg">Certification Name</h3>
+                <p class="text-sm text-ink/60">Issuing organization · Year</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CONTACT ====================== -->
+    <section id="contact" class="relative py-28 md:py-40 bg-brand text-ink overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-ink/10 animate-float"></div>
+      <div class="relative max-w-5xl mx-auto px-6 text-center">
+        <p class="font-mono text-sm mb-4" data-reveal>07 / Contact</p>
+        <h2 class="section-title on-orange font-display font-bold leading-[0.95] text-[clamp(3rem,9vw,8rem)]" data-reveal>
+          Let's build<br />something <span class="text-paper">great.</span>
+        </h2>
+
+        <a href="mailto:chlarence.suguitan83@gmail.com" data-magnetic class="hoverable inline-block mt-12 bg-ink text-paper rounded-full px-10 py-5 font-display text-xl font-semibold hover:bg-paper hover:text-ink transition-colors" data-reveal>
+          chlarence.suguitan83@gmail.com ↗
+        </a>
+
+        <div class="mt-12 flex flex-wrap justify-center gap-4 font-medium" data-reveal>
+          <a href="https://github.com/chlarencesuguitan" class="hoverable nav-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/chlarence-suguitan-977632294/" class="hoverable nav-link">LinkedIn</a>
+          <a href="#" class="hoverable nav-link">Resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink text-paper/60 text-sm py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+      <p>© <span id="year"></span> Chlarence Suguitan. Built with Tailwind CSS.</p>
+      <a href="#home" class="hoverable hover:text-brand transition-colors">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

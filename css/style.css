@@ -1,0 +1,292 @@
+/* ============================================================
+   Custom styles — complements Tailwind utilities
+   Palette: ink #0A0A0A · paper #FAFAF7 · brand orange #FF5A1F
+   ============================================================ */
+
+:root {
+  --ink: #0a0a0a;
+  --paper: #fafaf7;
+  --brand: #ff5a1f;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--brand); color: #fff; }
+
+/* ---------- Film grain overlay ---------- */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -3%); }
+  60%  { transform: translate(-2%, 3%); }
+  80%  { transform: translate(3%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Scroll progress bar ---------- */
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--brand);
+  z-index: 70;
+}
+
+/* ---------- Custom cursor (desktop only) ---------- */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 80;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+.cursor-dot { width: 8px; height: 8px; background: var(--brand); }
+.cursor-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--brand);
+  transition: width .25s, height .25s, background .25s;
+}
+.cursor-ring.is-hover { width: 70px; height: 70px; background: rgba(255,90,31,.18); }
+.trail-dot {
+  position: fixed; z-index: 75; pointer-events: none;
+  width: 10px; height: 10px; border-radius: 9999px;
+  background: var(--brand);
+  transform: translate(-50%, -50%);
+  animation: trail .8s ease-out forwards;
+}
+@keyframes trail { to { opacity: 0; transform: translate(-50%, -50%) scale(.1); } }
+@media (hover: none), (max-width: 1023px) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ---------- Scroll reveal ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal="left"]  { transform: translateX(-50px); }
+.js [data-reveal="right"] { transform: translateX(50px); }
+.js [data-reveal="zoom"]  { transform: scale(.92); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Hero ---------- */
+.hero-title span.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: .14em;   /* keeps descenders (g, y) from being clipped */
+  margin-bottom: -.14em;
+}
+.hero-title span.word > i {
+  display: inline-block;
+  font-style: normal;
+  transform: translateY(110%);
+  animation: rise 1s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise { to { transform: translateY(0); } }
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: .55;
+  background: var(--brand);
+  animation: blob 14s ease-in-out infinite;
+}
+@keyframes blob {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(40px,-30px) scale(1.15); }
+  66%     { transform: translate(-30px,40px) scale(.9); }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Outlined text */
+.text-outline {
+  -webkit-text-stroke: 2px #fafaf7;
+  color: transparent;
+}
+.text-outline:hover { -webkit-text-stroke-color: var(--brand); }
+
+/* ---------- Underline-on-hover nav links ---------- */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  height: 2px; width: 0;
+  background: var(--brand);
+  transition: width .3s;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+/* ---------- Project cards ---------- */
+.tilt { transform-style: preserve-3d; transition: transform .15s ease-out; will-change: transform; }
+.project-card .arrow { transition: transform .35s; }
+.project-card:hover .arrow { transform: translate(6px, -6px) rotate(0deg); }
+.project-card .shine {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,90,31,.25), transparent 45%);
+  opacity: 0; transition: opacity .3s;
+  pointer-events: none;
+}
+.project-card:hover .shine { opacity: 1; }
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--brand), rgba(255,90,31,.1));
+}
+.timeline-dot {
+  position: absolute;
+  left: 0; top: 6px;
+  width: 24px; height: 24px;
+  border-radius: 9999px;
+  background: var(--paper);
+  border: 3px solid var(--brand);
+}
+.timeline-dot::after {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: 9999px;
+  border: 2px solid var(--brand);
+  animation: ping 2s cubic-bezier(0,0,.2,1) infinite;
+}
+@keyframes ping { 75%,100% { transform: scale(1.8); opacity: 0; } }
+
+/* ---------- Skill pills ---------- */
+.pill {
+  transition: transform .25s, background .25s, color .25s, border-color .25s;
+}
+.pill:hover {
+  transform: translateY(-4px) rotate(-2deg);
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+/* ---------- Buttons ---------- */
+.btn-fill { position: relative; overflow: hidden; isolation: isolate; }
+.btn-fill::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--brand);
+  transform: translateY(101%);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  z-index: -1;
+}
+.btn-fill:hover::before { transform: translateY(0); }
+
+/* ---------- Mobile menu ---------- */
+#mobile-menu {
+  clip-path: circle(0% at calc(100% - 40px) 36px);
+  transition: clip-path .6s cubic-bezier(.7,0,.2,1);
+}
+#mobile-menu.open { clip-path: circle(150% at calc(100% - 40px) 36px); }
+
+/* ---------- Reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .hero-title span.word > i { transform: none; }
+}
+
+
+/* ============================================================
+   Extra orange accents
+   ============================================================ */
+
+/* Shimmering orange gradient text */
+.text-shimmer {
+  background: linear-gradient(100deg, #ff5a1f 20%, #ffd2bd 40%, #ff5a1f 60%, #d94510 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 3.5s linear infinite;
+  padding-bottom: .14em;
+  margin-bottom: -.14em;
+}
+@keyframes shimmer { to { background-position: -250% 0; } }
+
+/* Mouse-following orange spotlight in hero */
+.hero-glow {
+  position: absolute;
+  width: 520px; height: 520px;
+  left: 0; top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255,90,31,.35), transparent 65%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+/* Orange bar that draws under every section title */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 0; height: 6px;
+  margin-top: 1.25rem;
+  background: var(--brand);
+  border-radius: 9999px;
+  transition: width 1s cubic-bezier(.2,.8,.2,1) .5s;
+}
+.is-visible .section-title::after,
+.section-title.is-visible::after { width: 96px; }
+.section-title.on-orange::after { background: var(--ink); margin-left: auto; margin-right: auto; }
+
+/* Experience cards: orange accent on hover */
+.exp-card h3 { transition: color .3s; }
+.exp-card:hover h3 { color: var(--brand); }
+.exp-card::before {
+  content: "";
+  position: absolute; left: 36px; top: 0; bottom: 0;
+  width: 3px; border-radius: 3px;
+  background: var(--brand);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform .5s;
+}
+.exp-card:hover::before { transform: scaleY(1); }
+
+/* Orange links in footer/nav get a glow */
+.nav-link:hover { color: var(--brand); }
+
+/* Header becomes a solid bar after scrolling */
+header.scrolled { backdrop-filter: blur(0); }
