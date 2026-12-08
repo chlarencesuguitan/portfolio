@@ -14,3 +14,11 @@ If you add new Tailwind classes to index.html, rebuild the CSS:
     npx tailwindcss -c tailwind.config.js -i css/input.css -o css/tailwind.css --minify
 
 (or add `--watch` while you work). Colors and fonts live in tailwind.config.js.
+
+## Project card images
+Place an image in `assets/`, then add `has-image` and a `--project-image` URL to the project's `<a>` element in `index.html`:
+
+    class="project-card has-image ..."
+    style="--delay:0ms; --project-image: url('../assets/project-name.jpg')"
+
+The image fills the card with a dark overlay to keep its text readable. Cards without `has-image` keep their existing backgrounds.
